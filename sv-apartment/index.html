@@ -202,19 +202,6 @@ header{transition:transform .35s ease}header.hide{transform:translateY(-100%)}
   .video button{animation:pulse 2.4s ease-out infinite}
 }
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 28px rgba(255,255,255,0)}}
-/* ---- custom cursor (mouse devices only) ---- */
-.cur-dot,.cur-ring{display:none}
-@media (hover:hover) and (pointer:fine){
-  html.has-cursor,html.has-cursor *{cursor:none !important}
-  .cur-dot,.cur-ring{display:grid;position:fixed;left:0;top:0;pointer-events:none;z-index:999;border-radius:50%;opacity:0;transition:opacity .2s}
-  html.cur-on .cur-dot,html.cur-on .cur-ring{opacity:1}
-  .cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--gold)}
-  .cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--green);place-items:center;font-size:13px;font-weight:700;color:#1a1405;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,border-width .15s,opacity .2s}
-  .cur-ring.link{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--gold);background:rgba(184,138,59,.18)}
-  .cur-ring.label{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--gold);border-color:var(--gold)}
-  .cur-ring.text{width:3px;height:28px;margin:-14px 0 0 -1px;border-radius:2px;background:var(--ink);border-color:var(--ink)}
-  .cur-ring.down{border-width:5px}
-}
 #intro{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1000;background:#021509;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
 #intro.up{transform:translateY(-100%);box-shadow:0 4px 0 #d9b25f,0 30px 80px rgba(0,0,0,.5)}
 html.intro-lock,html.intro-lock body{overflow:hidden}
@@ -904,6 +891,22 @@ header .topbar nav.menu>a:not(.header-visit){flex:0 0 auto}
 }
 @keyframes fwb{0%{transform:scale(.1);opacity:0}12%{opacity:1}62%{opacity:1}100%{transform:scale(1.15);opacity:0}}
 @media (prefers-reduced-motion:reduce){.fw{opacity:.9;transform:scale(.8)}}
+/* ---- keyword links, leadership card ---- */
+a.kw{color:var(--green);font-weight:600;text-decoration:none;transition:color .2s}
+a.kw:hover{color:#9a7520;text-decoration:none}
+.fgrid a.kw{display:inline;margin:0}
+.project-photo-holder>img.approval-photo-logo:not(.approval-photo-logo--small){pointer-events:auto!important;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.project-photo-holder>img.approval-photo-logo:not(.approval-photo-logo--small):hover{transform:scale(1.06);box-shadow:0 0 0 2px #d6ae46,0 4px 14px rgba(0,0,0,.3)!important}
+#story .leader-card{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:stretch;padding:32px;border:1px solid rgba(255,255,255,.72);border-radius:18px;background:rgba(255,255,255,.55);box-shadow:0 18px 48px rgba(13,35,23,.12);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%)}
+#story .leader-copy h3{margin:0 0 16px;font-size:clamp(24px,2.8vw,32px);line-height:1.2}
+#story .leader-copy p:not(.eyebrow){margin:0 0 14px;color:var(--muted)}
+#story .leader-copy p:last-child{margin-bottom:0}
+#story .leader .chairman-card{min-height:320px;background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.9)}
+#story .leader .chairman-card strong{text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+@media (max-width:800px){#story .leader-card{grid-template-columns:1fr;padding:22px;gap:24px}#story .leader .chairman-card{min-height:240px;order:-1}}
+.review-note{margin:22px 0 0;max-width:44em;color:var(--muted)}
+.career-seo{max-width:46em;color:var(--muted);margin:0 0 24px}
+.contact-note{margin:10px 0 12px;max-width:34em;font-size:15px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -958,7 +961,7 @@ header .topbar nav.menu>a:not(.header-visit){flex:0 0 auto}
       <h2>About SV Apartment</h2>
       <div class="two top">
         <div>
-          <p class="lead">SV Apartment is an HMDA approved residential apartment project near Shamirpet offering well-designed 2 BHK deluxe flats of 945 SFT with 100% Vaasthu, clear title, spot registration, security, CCTV surveillance and four-side roads.</p>
+          <p class="lead">SV Apartment is an HMDA approved residential apartment project near Shamirpet offering well-designed 2 BHK deluxe flats of 945 SFT with 100% Vaasthu, clear title, <a class="kw" href="/sri-city/">spot registration</a>, security, CCTV surveillance and four-side roads.</p>
           <ul class="ticks">
             <li>2 BHK deluxe flats of 945 SFT with 100% Vaasthu compliance, four-side roads and full ventilation</li>
             <li>HMDA approved, with clear title and spot registration</li>
@@ -1045,6 +1048,7 @@ header .topbar nav.menu>a:not(.header-visit){flex:0 0 auto}
       <div>
         <strong class="company-name" style="color:var(--ink)">SV Developers</strong>
         <p style="margin:8px 0">Savvys Tulip Cheruku Plaza, 4th Floor, New Samathapuri Colony, Nagole Junction, Kothapet, Hyderabad - 500035</p>
+        <p class="contact-note">Visit our Nagole office to plan a site visit for property in Hyderabad: <a class="kw" href="/sri-nivasam/">open plots for sale in Hyderabad</a> at <a class="kw" href="/sri-city/">Aler</a> and <a class="kw" href="/sri-nivasam/">Bhongir</a>, <a class="kw" href="/sri-vanam/">weekend farm house plots</a> at <a class="kw" href="/sri-vanam/">Sri Vanam</a>, or flats near Genome Valley and apartments near the ORR at SV Apartment. We are also hiring &mdash; see <a class="kw" href="/careers/">real estate jobs in Hyderabad</a>.</p>
         <a href="tel:7799774169">7799774169</a>
         <a href="mailto:svdevelopersofficial@gmail.com">svdevelopersofficial@gmail.com</a>
         <a href="https://wa.me/917816077189?text=menu" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
@@ -1062,30 +1066,7 @@ function svMain(){
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   var root=document.documentElement;
 
-  /* custom cursor */
   if(fine&&!rm){
-    var dot=document.createElement('div'),ring=document.createElement('div');
-    dot.className='cur-dot';ring.className='cur-ring';
-    document.body.appendChild(dot);document.body.appendChild(ring);
-    root.classList.add('has-cursor');
-    var x=-100,y=-100,rx=-100,ry=-100;
-    addEventListener('mousemove',function(e){
-      x=e.clientX;y=e.clientY;root.classList.add('cur-on');
-      dot.style.transform='translate3d('+x+'px,'+y+'px,0)';
-      var t=e.target.closest?e.target:null,cls='',txt='';
-      if(t){
-        if(t.closest('.video button')){cls='label';txt='Play'}
-        else if(t.closest('.tile,.pstage figure a')){cls='label';txt='View'}
-        else if(t.closest('input')){cls='text'}
-        else if(t.closest('a,button,summary')){cls='link'}
-      }
-      ring.className='cur-ring'+(cls?' '+cls:'')+(ring.classList.contains('down')?' down':'');
-      if(ring.textContent!==txt)ring.textContent=txt;
-    });
-    addEventListener('mousedown',function(){ring.classList.add('down')});
-    addEventListener('mouseup',function(){ring.classList.remove('down')});
-    root.addEventListener('mouseleave',function(){root.classList.remove('cur-on')});
-    (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform='translate3d('+rx+'px,'+ry+'px,0)';requestAnimationFrame(loop)})();
 
     /* magnetic buttons */
     document.querySelectorAll('.btn').forEach(function(b){
@@ -1292,14 +1273,14 @@ function svMain(){
   }
   document.querySelectorAll('.hero-shot, #projects .project-card > a').forEach(function(link){
     var href=link.getAttribute('href'),key={
-      '#/siri-vanam':'siri-vanam',
-      '#/sri-vanam':'sri-vanam',
-      '#/sri-city':'sri-city',
-      '#/sri-nivasam':'sri-nivasam'
+      '/siri-vanam/':'siri-vanam',
+      '/sri-vanam/':'sri-vanam',
+      '/sri-city/':'sri-city',
+      '/sri-nivasam/':'sri-nivasam'
     }[href],approvalKey={
-      '#/sv-apartment':'hmda',
-      '#/sri-city':'dtcp',
-      '#/sri-nivasam':'hmda'
+      '/sv-apartment/':'hmda',
+      '/sri-city/':'dtcp',
+      '/sri-nivasam/':'hmda'
     }[href],image=link.querySelector('img');
     if(key)addProjectLogo(image,key);
     if(approvalKey)addApprovalLogo(image,approvalKey);
@@ -1645,6 +1626,20 @@ document.querySelectorAll('video').forEach(function(v){ v.muted = true; });
   function later(){place();setTimeout(place,500);setTimeout(place,1300)}
   new MutationObserver(later).observe(pop,{attributes:true,attributeFilter:['class','hidden']});
   addEventListener('resize',later);later();
+})();
+</script>
+<script>
+(function(){
+  /* HMDA logo -> SV Apartment, DTCP logo -> Sri City */
+  var GO={hmda:{href:'/sv-apartment/',label:'HMDA approved – view SV Apartment'},dtcp:{href:'/sri-city/',label:'DTCP approved – view Sri City'}};
+  function keyOf(img){var h=img.parentElement;return h&&h.getAttribute('data-approval-logo')}
+  function tag(){document.querySelectorAll('img.approval-photo-logo:not(.approval-photo-logo--small)').forEach(function(img){
+    var g=GO[keyOf(img)];if(!g)return;img.title=g.label;img.alt=g.label;img.removeAttribute('aria-hidden');img.setAttribute('role','link');img.tabIndex=0;})}
+  tag();new MutationObserver(tag).observe(document.getElementById('lb')||document.body,{childList:true,subtree:true});
+  function go(e){var img=e.target.closest&&e.target.closest('img.approval-photo-logo:not(.approval-photo-logo--small)');if(!img)return;
+    var g=GO[keyOf(img)];if(!g)return;if(e.type==='keydown'&&e.key!=='Enter')return;
+    e.preventDefault();e.stopPropagation();location.href=g.href}
+  document.addEventListener('click',go,true);document.addEventListener('keydown',go,true);
 })();
 </script>
 </body>
