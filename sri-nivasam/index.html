@@ -1044,7 +1044,7 @@ a.kw:hover{color:#9a7520;text-decoration:none}
           <p class="lead">Fill in our short form and we will call back with directions, current availability and project details.</p>
           <p class="contacts"><a href="tel:7799774169">7799774169</a><a href="https://wa.me/917816077189?text=menu" target="_blank" rel="noopener">Chat on WhatsApp</a><a href="mailto:svdevelopersofficial@gmail.com">svdevelopersofficial@gmail.com</a></p>
         </div>
-        <form class="eform ebtn" id="svVisitForm" novalidate>
+        <form class="eform ebtn" id="svVisitForm" data-form-option="Sri Nivasam" data-project="Sri Nivasam" novalidate>
           <p>Leave your name and number and we will call you back.</p>
           <label>Name<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
           <label>Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" required pattern="[0-9+ ]{10,15}" maxlength="15" placeholder="10-digit mobile"></label>
@@ -1678,6 +1678,7 @@ document.querySelectorAll('video').forEach(function(v){ v.muted = true; });
   var f=document.getElementById('svVisitForm'); if(!f) return;
   var msg=f.querySelector('.sv-form-msg'), btn=f.querySelector('button[type=submit]'), nameEl=f.elements.namedItem('name'), phoneEl=f.elements.namedItem('phone');
   var ACTION='https://docs.google.com/forms/d/e/1FAIpQLScg_7jh6YVXUs0s_xsHuhJMya6ZUBA1iX1S9spkUszuCTXx2g/formResponse';
+  var option=f.getAttribute('data-form-option'), project=f.getAttribute('data-project');
   function show(t){msg.textContent=t;msg.hidden=false}
   f.addEventListener('submit',function(e){
     e.preventDefault();
@@ -1688,11 +1689,11 @@ document.querySelectorAll('video').forEach(function(v){ v.muted = true; });
     var body=new URLSearchParams();
     body.append('entry.715524698',name);
     body.append('entry.495210300',phone);
-    body.append('entry.1294354985','Sri Nivasam');
+    body.append('entry.1294354985',option);
     fetch(ACTION,{method:'POST',mode:'no-cors',body:body}).then(function(){
       window.dataLayer=window.dataLayer||[];
-      dataLayer.push({event:'site_visit_form_submit',project:'Sri Nivasam'});
-      if(window.fbq) fbq('track','Lead',{content_name:'Sri Nivasam site visit'});
+      dataLayer.push({event:'site_visit_form_submit',project:project});
+      if(window.fbq) fbq('track','Lead',{content_name:project+' site visit'});
       f.reset(); show('Thank you! Our team will call you shortly.');
     }).catch(function(){
       show('Could not send. Please call 7799774169 or use the Google Form link below.');
