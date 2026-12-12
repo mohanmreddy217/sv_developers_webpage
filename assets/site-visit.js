@@ -18,14 +18,6 @@
   var PHONE = '7799774169';
   var AUTO_OPEN_DELAY = 12000;   // ms after the intro finishes
   var AUTO_OPEN_SCROLL = 0.45;   // or once 45% of the page has been scrolled
-  var PROJECTS = [
-    ['Sri Nivasam', 'Sri Nivasam – Bhongir'],
-    ['Sri City', 'Sri City – Aler'],
-    ['Sri Vanam', 'Sri Vanam – farm house plots'],
-    ['Siri Vanam', 'Siri Vanam – Aler'],
-    ['SV Apartment', 'SV Apartment – Shamirpet'],
-    ['Not sure yet', 'Not sure yet – help me choose']
-  ];
   var PAGE_PROJECT = {
     '/sri-nivasam/': 'Sri Nivasam', '/sri-city/': 'Sri City', '/sri-vanam/': 'Sri Vanam',
     '/siri-vanam/': 'Siri Vanam', '/sv-apartment/': 'SV Apartment'
@@ -63,11 +55,6 @@
   }
   function validPhone(d) { return /^[6-9]\d{9}$/.test(d); }
 
-  function isoDate(d) {
-    var z = function (n) { return (n < 10 ? '0' : '') + n; };
-    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
-  }
-
   /* ---------- sending ---------- */
   function send(data) {
     var payload = {};
@@ -100,9 +87,7 @@
     window.dataLayer.push({
       event: 'site_visit_form_submit',
       project: data.project,
-      form_location: data.form_location,
-      visit_date: data.visit_date || '',
-      booking_id: (res && res.id) || ''
+      form_location: data.form_location
     });
   }
 
@@ -110,9 +95,6 @@
   var modal, card, form, done, msg, btn, lastFocus, opened = false;
 
   function build() {
-    var today = new Date(), max = new Date();
-    max.setDate(max.getDate() + 90);
-    var opts = PROJECTS.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('');
     modal = document.createElement('div');
     modal.className = 'svb';
     modal.hidden = true;
@@ -121,18 +103,12 @@
       '<div class="svb-card" role="dialog" aria-modal="true" aria-labelledby="svbTitle" aria-describedby="svbSub">' +
         '<div class="svb-head">' +
           '<h2 id="svbTitle">Book a free site visit</h2>' +
-          '<p id="svbSub">Pick a project and a time. Our team will call you to confirm and arrange the visit.</p>' +
+          '<p id="svbSub">Leave your name and number. Our team will call you to fix a time.</p>' +
           '<button type="button" class="svb-x" data-svb-close aria-label="Close">&times;</button>' +
         '</div>' +
         '<form class="svb-form" novalidate>' +
           '<label>Full name<input type="text" name="name" autocomplete="name" required maxlength="80"></label>' +
           '<label>Mobile number<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" required maxlength="15" placeholder="10-digit mobile"></label>' +
-          '<label>Project<select name="project" required><option value="">Select a project</option>' + opts + '</select></label>' +
-          '<div class="svb-row">' +
-            '<label>Preferred date<input type="date" name="visit_date" required min="' + isoDate(today) + '" max="' + isoDate(max) + '"></label>' +
-            '<label>Preferred time<select name="visit_time" required><option value="">Select</option>' +
-              '<option>Morning 9–12</option><option>Afternoon 12–3</option><option>Evening 3–6</option></select></label>' +
-          '</div>' +
           '<div class="svb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
           '<p class="svb-msg" role="alert" hidden></p>' +
           '<button type="submit" class="btn">Book my site visit</button>' +
@@ -140,8 +116,8 @@
         '</form>' +
         '<div class="svb-done" hidden role="status">' +
           '<div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-          '<h3>Site visit requested</h3>' +
-          '<p>Thank you! Our team will call you shortly to confirm your visit.</p>' +
+          '<h3>Thank you!</h3>' +
+          '<p>Our team will call you shortly to plan your site visit.</p>' +
           '<button type="button" class="btn" data-svb-close>Done</button>' +
         '</div>' +
       '</div>';
@@ -182,14 +158,7 @@
     var name = f.name.value.trim(), phone = cleanPhone(f.phone.value);
     if (name.length < 2) return showErr(f.name, 'Please enter your name.');
     if (!validPhone(phone)) return showErr(f.phone, 'Please enter a valid 10-digit mobile number.');
-    if (!f.project.value) return showErr(f.project, 'Please choose a project.');
-    if (!f.visit_date.value) return showErr(f.visit_date, 'Please choose a date for your visit.');
-    if (f.visit_date.value < f.visit_date.min) return showErr(f.visit_date, 'Please choose today or a later date.');
-    if (!f.visit_time.value) return showErr(f.visit_time, 'Please choose a time.');
-    var data = {
-      name: name, phone: phone, project: f.project.value,
-      visit_date: f.visit_date.value, visit_time: f.visit_time.value, form_location: 'popup'
-    };
+    var data = { name: name, phone: phone, project: openProject, form_location: 'popup' };
     btn.disabled = true; btn.textContent = 'Booking…';
     send(data).then(function (res) {
       track(data, res);
@@ -205,6 +174,7 @@
     done.querySelector('button').focus();
   }
 
+  var openProject = '';
   function open(project) {
     if (!modal) build();
     if (!modal.hidden) return;
@@ -212,13 +182,13 @@
     put(ss, 'svVisitShown', '1');
     form.hidden = false; done.hidden = true; msg.hidden = true;
     var p = project || pageProject();
-    if (p && !form.elements.project.value) form.elements.project.value = p;
+    openProject = p;
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.documentElement.classList.add('svb-open');
     void modal.offsetWidth;
     modal.classList.add('on');
-    setTimeout(function () { var n = form.elements.name; (n.value ? form.elements.phone : n).focus({ preventScroll: true }); }, 60);
+    setTimeout(function () { form.elements.name.focus({ preventScroll: true }); }, 60);
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'site_visit_popup_open', project: p || '' });
   }
@@ -277,7 +247,7 @@
         var name = nameEl.value.trim(), phone = cleanPhone(phoneEl.value);
         if (name.length < 2) { say('Please enter your name.'); nameEl.focus(); return; }
         if (!validPhone(phone)) { say('Please enter a valid 10-digit mobile number.'); phoneEl.focus(); return; }
-        var data = { name: name, phone: phone, project: f.getAttribute('data-project') || pageProject(), visit_date: '', visit_time: '', form_location: 'page' };
+        var data = { name: name, phone: phone, project: f.getAttribute('data-project') || pageProject(), form_location: 'page' };
         b.disabled = true; say('Sending…', true);
         send(data).then(function (res) {
           track(data, res);
