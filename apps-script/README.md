@@ -44,16 +44,15 @@ no change. Creating a *new* deployment instead gives a new URL.
 
 ## What each row holds
 
-Booking ID, time submitted, name, phone, project, preferred visit date and time,
-Status (for the sales team: New, Called, Visit confirmed, Visited, Not
-interested, No answer, Booked plot), Assigned to, Notes, which form was used
-(popup or page) and on which page, and the ad source (UTM tags, Google Ads
-`gclid`, Meta `fbclid`, referrer, landing page). "Duplicate of" shows the
-earlier booking ID when the same number books twice within 24 hours.
+Date and time, Name, Phone, which project page (or the home page) they booked
+from, Status (for the sales team: New, Called, Visit fixed, Visited, Not
+interested, No answer, Booked plot), Notes, and the ad source (UTM source and
+campaign, and whether it was a Google Ads click). New rows are highlighted
+until someone changes Status.
 
 ## Tracking
 
 A successful save pushes `site_visit_form_submit` to the GTM dataLayer with
-`project`, `form_location` (`popup` or `page`), `visit_date` and `booking_id`.
+`project` and `form_location` (`popup` or `page`).
 Opening the popup pushes `site_visit_popup_open`. Use the submit event, not
 clicks on the old Google Form link, as the lead conversion in GA4 and Google Ads.

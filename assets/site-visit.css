@@ -2,8 +2,8 @@
 .svb-open{overflow:hidden}
 .svb{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .svb[hidden]{display:none}
-.svb-bg{position:absolute;inset:0;background:rgba(6,22,14,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s ease}
-.svb-card{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
+.svb-bg{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .25s ease}
+.svb-card{position:relative;width:min(380px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
   background:#fff;color:#16221b;border-radius:18px;box-shadow:0 28px 70px rgba(0,0,0,.4);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
   opacity:0;transform:translateY(18px) scale(.97);transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.1,.4,1)}
 .svb.on .svb-bg{opacity:1}
@@ -16,11 +16,9 @@
 .svb-x:focus-visible,.svb-form .btn:focus-visible{outline:3px solid #d9b25f;outline-offset:2px}
 .svb-form{display:grid;gap:13px;padding:20px 24px 22px}
 .svb-form label{display:grid;gap:5px;font-size:14px;font-weight:600;color:#16221b}
-.svb-form label .opt{font-weight:400;color:#566359}
 .svb-form input,.svb-form select{font:inherit;font-weight:400;font-size:16px;color:#16221b;background:#f3f5f1;border:1.5px solid #d6ddd5;border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
 .svb-form input:focus,.svb-form select:focus{outline:none;border-color:#0a4f2e;box-shadow:0 0 0 3px rgba(10,79,46,.15);background:#fff}
 .svb-form [aria-invalid="true"]{border-color:#b3261e}
-.svb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .svb-form .btn{width:100%;margin-top:4px;padding:14px 20px;border-radius:999px;background:#0a4f2e;color:#fff;font-size:16px;font-weight:700;border:0;cursor:pointer;font-family:inherit}
 .svb-form .btn:hover{background:#083f25}
 .svb-form .btn[disabled]{opacity:.65;cursor:progress}
@@ -45,6 +43,5 @@
   .svb-head{padding:18px 52px 14px 18px}
   .svb-head h2{font-size:20px}
   .svb-form{padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
-  .svb-row{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.svb-bg,.svb-card{transition:none}}
