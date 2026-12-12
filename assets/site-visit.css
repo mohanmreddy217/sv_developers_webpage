@@ -1,0 +1,50 @@
+/* ---- Book a site visit popup (shared by every page) ---- */
+.svb-open{overflow:hidden}
+.svb{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.svb[hidden]{display:none}
+.svb-bg{position:absolute;inset:0;background:rgba(6,22,14,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s ease}
+.svb-card{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
+  background:#fff;color:#16221b;border-radius:18px;box-shadow:0 28px 70px rgba(0,0,0,.4);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  opacity:0;transform:translateY(18px) scale(.97);transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.1,.4,1)}
+.svb.on .svb-bg{opacity:1}
+.svb.on .svb-card{opacity:1;transform:none}
+.svb-head{position:relative;padding:22px 56px 18px 24px;background:linear-gradient(135deg,#0b3d2e,#0a4f2e 60%,#075b39);color:#fff;border-bottom:3px solid #d9b25f}
+.svb-head h2{margin:0;font-family:inherit;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:0;color:#fff;text-shadow:none;-webkit-text-stroke:0;background:none;-webkit-text-fill-color:#fff}
+.svb-head p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#e3efe7}
+.svb-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.svb-x:hover{background:rgba(255,255,255,.3)}
+.svb-x:focus-visible,.svb-form .btn:focus-visible{outline:3px solid #d9b25f;outline-offset:2px}
+.svb-form{display:grid;gap:13px;padding:20px 24px 22px}
+.svb-form label{display:grid;gap:5px;font-size:14px;font-weight:600;color:#16221b}
+.svb-form label .opt{font-weight:400;color:#566359}
+.svb-form input,.svb-form select{font:inherit;font-weight:400;font-size:16px;color:#16221b;background:#f3f5f1;border:1.5px solid #d6ddd5;border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
+.svb-form input:focus,.svb-form select:focus{outline:none;border-color:#0a4f2e;box-shadow:0 0 0 3px rgba(10,79,46,.15);background:#fff}
+.svb-form [aria-invalid="true"]{border-color:#b3261e}
+.svb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svb-form .btn{width:100%;margin-top:4px;padding:14px 20px;border-radius:999px;background:#0a4f2e;color:#fff;font-size:16px;font-weight:700;border:0;cursor:pointer;font-family:inherit}
+.svb-form .btn:hover{background:#083f25}
+.svb-form .btn[disabled]{opacity:.65;cursor:progress}
+.svb-msg{margin:0;font-size:14px;line-height:1.4;color:#b3261e}
+.svb-msg[hidden]{display:none}
+.svb-note{margin:0;font-size:13px;line-height:1.45;color:#566359;text-align:center}
+.svb-note a{color:#0a4f2e;font-weight:600}
+.svb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.svb-done{padding:30px 24px 28px;text-align:center}
+.svb-done[hidden]{display:none}
+.svb-done .tick{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;background:#e6f2ea;display:grid;place-items:center}
+.svb-done .tick svg{width:32px;height:32px;stroke:#0a4f2e;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.svb-done h3{margin:0 0 6px;font-size:21px;color:#16221b}
+.svb-done p{margin:0 0 18px;font-size:15px;line-height:1.5;color:#566359}
+.svb-done .btn{display:inline-block;padding:12px 26px;border-radius:999px;background:#0a4f2e;color:#fff;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+/* inline project-page form status */
+.sv-form-msg.ok{color:#0a4f2e;font-weight:600}
+.sv-form-msg.err{color:#b3261e}
+@media (max-width:480px){
+  .svb{align-items:end;padding:0}
+  .svb-card{width:100%;max-height:92vh;max-height:92dvh;border-radius:18px 18px 0 0;transform:translateY(40px)}
+  .svb-head{padding:18px 52px 14px 18px}
+  .svb-head h2{font-size:20px}
+  .svb-form{padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+  .svb-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.svb-bg,.svb-card{transition:none}}
