@@ -4,12 +4,12 @@
  * Google Apps Script web app that appends a row to the "Site Visits" Google
  * Sheet. Setup steps: apps-script/README.md
  *
- * >>> Paste the Apps Script web app URL (ends in /exec) below. <<<
+ * Sheet: "SV Developers - Site Visits" (sv developers Google account), tab "Site Visits".
  */
 (function () {
   'use strict';
 
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxqrxs-0Q3HbWFX7WcEl8SVDRAPbbJo8_Rs5RIr_ZhcGSQ-1-WtUCLYCLmtZ96wnL2BHg/exec';
 
   /* Until ENDPOINT is set, bookings fall back to the existing Google Form so no lead is lost. */
   var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLScg_7jh6YVXUs0s_xsHuhJMya6ZUBA1iX1S9spkUszuCTXx2g/formResponse';
