@@ -18,6 +18,7 @@
   var PHONE = '7799774169';
   var AUTO_OPEN_DELAY = 12000;   // ms after the intro finishes
   var AUTO_OPEN_SCROLL = 0.45;   // or once 45% of the page has been scrolled
+  var PROJECT_OPEN_DELAY = 2000; // project pages: popup opens every time, 2 s after the page loads
   var PAGE_PROJECT = {
     '/sri-nivasam/': 'Sri Nivasam', '/sri-city/': 'Sri City', '/sri-vanam/': 'Sri Vanam',
     '/siri-vanam/': 'Siri Vanam', '/sv-apartment/': 'SV Apartment'
@@ -42,9 +43,15 @@
     if (changed) put(ss, 'svAttr', JSON.stringify(attr));
   })();
 
+  function pagePath() {
+    var p = location.pathname.replace(/index\.html$/, '');
+    return p.charAt(p.length - 1) === '/' ? p : p + '/';
+  }
+  function isProjectPage() { return !!PAGE_PROJECT[pagePath()]; }
+
   function pageProject() {
     var f = document.getElementById('svVisitForm');
-    return (f && f.getAttribute('data-project')) || PAGE_PROJECT[location.pathname] || '';
+    return (f && f.getAttribute('data-project')) || PAGE_PROJECT[pagePath()] || '';
   }
 
   function cleanPhone(v) {
@@ -112,7 +119,6 @@
           '<div class="svb-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
           '<p class="svb-msg" role="alert" hidden></p>' +
           '<button type="submit" class="btn">Book my site visit</button>' +
-          '<p class="svb-note">Prefer to talk? Call <a href="tel:' + PHONE + '">' + PHONE + '</a></p>' +
         '</form>' +
         '<div class="svb-done" hidden role="status">' +
           '<div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
@@ -165,7 +171,7 @@
       put(ls, 'svVisitBooked', String(Date.now()));
       finish();
     }).catch(function () {
-      showErr(null, 'Sorry, we could not book that just now. Please try again or call ' + PHONE + '.');
+      showErr(null, 'Sorry, that did not go through. Please try again.');
     }).then(function () { btn.disabled = false; btn.textContent = 'Book my site visit'; });
   }
 
@@ -211,9 +217,12 @@
     open(a.getAttribute('data-project') || '');
   });
 
-  /* ---------- automatic opening: once per visit, never after a booking ---------- */
+  /* ---------- automatic opening ----------
+   * Project pages: every time the page is opened (each click on a project).
+   * Other pages: once per visit, never after a booking. Never on Careers. */
   function canAutoOpen() {
-    if (opened || get(ss, 'svVisitShown') || get(ls, 'svVisitBooked')) return false;
+    if (opened) return false;
+    if (!isProjectPage() && (get(ss, 'svVisitShown') || get(ls, 'svVisitBooked'))) return false;
     if (location.pathname.indexOf('/careers') === 0) return false;
     if (document.getElementById('intro')) return false;
     var lb = document.getElementById('lb');
@@ -227,6 +236,11 @@
     var t0 = setInterval(function () {
       if (document.getElementById('intro')) return;
       clearInterval(t0);
+      if (isProjectPage()) {
+        var pt = setInterval(function () { if (canAutoOpen()) { clearInterval(pt); open(); } else if (opened) clearInterval(pt); },
+          PROJECT_OPEN_DELAY);
+        return;
+      }
       var timer = setInterval(function () { if (canAutoOpen()) { clearInterval(timer); open(); } else if (opened) clearInterval(timer); }, AUTO_OPEN_DELAY);
       function onScroll() {
         var h = document.documentElement.scrollHeight - innerHeight;

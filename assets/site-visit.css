@@ -24,8 +24,6 @@
 .svb-form .btn[disabled]{opacity:.65;cursor:progress}
 .svb-msg{margin:0;font-size:14px;line-height:1.4;color:#b3261e}
 .svb-msg[hidden]{display:none}
-.svb-note{margin:0;font-size:13px;line-height:1.45;color:#566359;text-align:center}
-.svb-note a{color:#0a4f2e;font-weight:600}
 .svb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .svb-done{padding:30px 24px 28px;text-align:center}
 .svb-done[hidden]{display:none}
