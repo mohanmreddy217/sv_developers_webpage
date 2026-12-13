@@ -6,6 +6,9 @@
  * (Execute as: Me, Who has access: Anyone). Full steps: README.md
  */
 
+// The Google Sheet that stores bookings ("SV Developers - Site Visits" in the sv developers account).
+// Leave blank only if this script is opened from the sheet via Extensions → Apps Script.
+var SHEET_ID = '1Vt6lVmGQmhdvbZnH7pOkY2M6pQNfysMJA5q2z_eJ8KY';
 var SHEET_NAME = 'Site Visits';
 var NOTIFY_EMAIL = ''; // optional: type the office email here to get an email for every booking
 var TIMEZONE = 'Asia/Kolkata';
@@ -16,7 +19,7 @@ var STATUSES = ['New', 'Called', 'Visit fixed', 'Visited', 'Not interested', 'No
 
 /** Run once from the editor: creates the tab, headers, Status dropdown and formatting. */
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = book_();
   ss.setSpreadsheetTimeZone(TIMEZONE);
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
@@ -48,7 +51,7 @@ function doPost(e) {
     var where = clean_(d.project, 40) || (d.page === '/' ? 'Home page' : clean_(d.page, 100));
 
     lock.waitLock(20000);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = book_();
     var sh = ss.getSheetByName(SHEET_NAME);
     if (!sh) { setup(); sh = ss.getSheetByName(SHEET_NAME); }
     sh.appendRow([new Date(), name, "'" + phone, where, 'New', '',
@@ -74,6 +77,10 @@ function doPost(e) {
 /** Opening the /exec URL in a browser shows this – a quick check that the deployment works. */
 function doGet() {
   return json_({ ok: true, service: 'SV Developers site visit bookings' });
+}
+
+function book_() {
+  return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
 }
 
 function parse_(e) {
