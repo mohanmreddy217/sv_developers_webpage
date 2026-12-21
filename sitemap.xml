@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.svdeveloperss.in/</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.svdeveloperss.in/sri-nivasam/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.svdeveloperss.in/sri-city/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.svdeveloperss.in/sri-vanam/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.svdeveloperss.in/siri-vanam/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.svdeveloperss.in/sv-apartment/</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.svdeveloperss.in/careers/</loc><lastmod>2026-11-28</lastmod><priority>0.5</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.svdeveloperss.in/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority><image:image><image:loc>https://www.svdeveloperss.in/assets/img/n1.webp</image:loc></image:image></url>
+  <url><loc>https://www.svdeveloperss.in/sri-nivasam/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority><image:image><image:loc>https://www.svdeveloperss.in/assets/img/n1.webp</image:loc></image:image><image:image><image:loc>https://www.svdeveloperss.in/assets/img/nvlayout.jpg</image:loc></image:image></url>
+  <url><loc>https://www.svdeveloperss.in/sri-city/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority><image:image><image:loc>https://www.svdeveloperss.in/assets/img/c1.webp</image:loc></image:image></url>
+  <url><loc>https://www.svdeveloperss.in/sri-vanam/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority><image:image><image:loc>https://www.svdeveloperss.in/assets/img/v1.webp</image:loc></image:image></url>
+  <url><loc>https://www.svdeveloperss.in/siri-vanam/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority><image:image><image:loc>https://www.svdeveloperss.in/assets/siri-vanam/IMG-20261026-WA0023.jpg</image:loc></image:image></url>
+  <url><loc>https://www.svdeveloperss.in/sv-apartment/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority><image:image><image:loc>https://www.svdeveloperss.in/assets/img/ext.webp</image:loc></image:image></url>
+  <url><loc>https://www.svdeveloperss.in/careers/</loc><lastmod>2026-12-15</lastmod><priority>0.5</priority></url>
 </urlset>
