@@ -9,6 +9,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/:ref([Ss][Vv]-[A-Za-z0-9]{5}){/}?",
+      "destination": "https://svdagents.vercel.app/:ref"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
