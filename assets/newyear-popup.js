@@ -9,8 +9,9 @@
     end: '2027-01-04T00:00:00+05:30',   // stops showing by itself from here
     year: '2027',
     company: 'SV Developers',
+    logo: '/assets/img/sv-logo-round.webp', // shown on the tail
     flySeconds: 5,                      // time for the plane to arrive
-    staySeconds: 9                      // time it waits before leaving by itself
+    staySeconds: 4                      // time it waits before flying off; the website then opens
   };
 
   var preview = /[?&]newyear=preview\b/.test(location.search);
@@ -25,7 +26,7 @@
   .wrap{position:fixed;inset:0;z-index:2147483000;overflow:hidden;opacity:0;transition:opacity .5s;
     background:linear-gradient(180deg,rgba(3,20,22,.96),rgba(5,46,36,.93) 58%,rgba(104,84,32,.9));
     font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
-  .wrap.on{opacity:1}
+  .wrap{outline:0}.wrap.on{opacity:1}
   canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .craft{position:absolute;left:50%;top:44%;width:min(97vw,1120px);will-change:transform;transform:translate(-300vw,0)}
   .craft svg{display:block;width:100%;height:auto;overflow:visible}
@@ -41,7 +42,6 @@
   button{font:600 16px/1 "Trebuchet MS","Segoe UI",system-ui,sans-serif;cursor:pointer;min-height:44px;border-radius:8px}
   button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .bar{position:absolute;left:0;right:0;bottom:max(7vh,28px);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
-  .go{background:linear-gradient(#ffe27a,#e9b21e);color:#063d28;border:0;padding:0 24px}
   .snd{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);padding:0 18px}
   .x{position:absolute;top:14px;right:14px;width:44px;height:44px;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:24px}
   @media (prefers-reduced-motion:reduce){.strobe,.bulb,.cloud{animation:none}.cloud{display:none}.wrap{transition:none}}`;
@@ -73,8 +73,9 @@
       // passenger jet in SV Developers green and gold, nose to the right
       '<g transform="translate(608 55)">' +
       '<path d="M246 86L188 54L174 53L196 86Z" fill="#8c9aa0"/>' +
-      '<path d="M24 88L3 15Q1 7 9 7H34Q40 7 44 12L100 83Z" fill="url(#fin)"/>' +
-      '<path d="M9 36L58 30L66 40L12 47Z" fill="url(#gold)"/><path d="M20 80L6 24" stroke="#032418" stroke-width="1" opacity=".5"/>' +
+      '<path d="M22 88L-4 0Q-6 -8 2 -8H36Q43 -8 48 -2L108 83Z" fill="url(#fin)"/>' +
+      '<path d="M46 -5L107 82" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>' +
+      '<clipPath id="lc"><circle cx="39" cy="36" r="25"/></clipPath><image href="' + CONFIG.logo + '" x="13" y="10" width="52" height="52" clip-path="url(#lc)"/>' +
       '<path d="M399 107C394 93 374 82 346 81H92C60 81 30 84 5 89Q0 91 4 95C40 111 72 130 112 131H344C376 131 397 122 399 107Z" fill="url(#hull)"/>' +
       '<clipPath id="hc"><path d="M399 107C394 93 374 82 346 81H92C60 81 30 84 5 89Q0 91 4 95C40 111 72 130 112 131H344C376 131 397 122 399 107Z"/></clipPath><g clip-path="url(#hc)"><path d="M0 84H70C104 100 150 118 230 121C300 123 360 122 400 116V140H0Z" fill="url(#belly)"/><path d="M66 81C104 99 150 116 230 119C300 121 360 120 400 114" stroke="url(#gold)" stroke-width="3.6" fill="none"/><path d="M90 84.500H350Q376 86 390 97" stroke="#fff" stroke-width="3" opacity=".85" fill="none"/><path d="M150 81V131M286 81V131" stroke="#5e7078" stroke-width=".6" opacity=".45"/><path d="M0 131H400V123Q250 131 100 123Z" fill="#021a12" opacity=".35"/></g>' +
       '<g fill="none" stroke="#60727a" stroke-width=".9"><rect x="333" y="94" width="11" height="22" rx="2.500"/><rect x="90" y="93" width="9" height="19" rx="2.500"/></g>' +
@@ -100,9 +101,9 @@
     var before = document.activeElement;
     var host = document.createElement('div');
     var root = host.attachShadow({ mode: 'open' });
-    root.innerHTML = '<style>' + CSS + '</style><div class="wrap" role="dialog" aria-modal="true" aria-label="Wishing you a Happy New Year ' +
+    root.innerHTML = '<style>' + CSS + '</style><div class="wrap" tabindex="-1" role="dialog" aria-modal="true" aria-label="Wishing you a Happy New Year ' +
       CONFIG.year + ' from ' + CONFIG.company + '"><i class="cloud" style="top:12%"></i><i class="cloud" style="top:58%;animation-duration:6s;animation-delay:-3s"></i><i class="cloud" style="top:34%;animation-duration:13s;animation-delay:-8s"></i><canvas></canvas><div class="craft">' + art() + '</div>' +
-      '<button class="x" aria-label="Close">&times;</button><div class="bar"><button class="go">Continue to website</button>' +
+      '<button class="x" aria-label="Close">&times;</button><div class="bar">' +
       '<button class="snd" aria-pressed="false">Turn sound on</button></div></div>';
     document.body.appendChild(host);
 
@@ -186,7 +187,7 @@
       b[(b.indexOf(root.activeElement) + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
     }
 
-    $('.x').onclick = $('.go').onclick = remove;
+    $('.x').onclick = remove;
     $('.snd').onclick = function () {
       var on = this.getAttribute('aria-pressed') !== 'true';
       if (on) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
@@ -195,9 +196,9 @@
     };
     document.addEventListener('keydown', keys, true);
     addEventListener('resize', size); size();
-    $('.go').focus({ preventScroll: true });
+    wrap.focus({ preventScroll: true });
     requestAnimationFrame(function () { wrap.classList.add('on'); });
-    if (still) { craft.style.transform = 'translate(-50%,-50%)'; $('.snd').style.display = 'none'; }
+    if (still) { craft.style.transform = 'translate(-50%,-50%)'; $('.snd').style.display = 'none'; setTimeout(remove, (CONFIG.flySeconds + CONFIG.staySeconds) * 1000); }
     else raf = requestAnimationFrame(frame);
   }
 
