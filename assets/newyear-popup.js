@@ -41,8 +41,6 @@
   @keyframes blink{0%{fill:#fffbe0}50%{fill:#a8780f}}
   button{font:600 16px/1 "Trebuchet MS","Segoe UI",system-ui,sans-serif;cursor:pointer;min-height:44px;border-radius:8px}
   button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .bar{position:absolute;left:0;right:0;bottom:max(7vh,28px);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
-  .snd{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);padding:0 18px}
   .x{position:absolute;top:14px;right:14px;width:44px;height:44px;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:24px}
   @media (prefers-reduced-motion:reduce){.strobe,.bulb,.cloud{animation:none}.cloud{display:none}.wrap{transition:none}}`;
 
@@ -103,27 +101,18 @@
     var root = host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + CSS + '</style><div class="wrap" tabindex="-1" role="dialog" aria-modal="true" aria-label="Wishing you a Happy New Year ' +
       CONFIG.year + ' from ' + CONFIG.company + '"><i class="cloud" style="top:12%"></i><i class="cloud" style="top:58%;animation-duration:6s;animation-delay:-3s"></i><i class="cloud" style="top:34%;animation-duration:13s;animation-delay:-8s"></i><canvas></canvas><div class="craft">' + art() + '</div>' +
-      '<button class="x" aria-label="Close">&times;</button><div class="bar">' +
-      '<button class="snd" aria-pressed="false">Turn sound on</button></div></div>';
+      '<button class="x" aria-label="Close">&times;</button></div>';
     document.body.appendChild(host);
 
     var $ = function (s) { return root.querySelector(s); };
     var wrap = $('.wrap'), craft = $('.craft'), cv = $('canvas'), ctx = cv.getContext('2d');
     var cks = [].slice.call(root.querySelectorAll('.ck'));
-    var W, H, sparks = [], t = 0, last = 0, leaving = 0, nextBurst = .3, popped = 0, raf = 0, done = false, audio = null;
+    var W, H, sparks = [], t = 0, last = 0, leaving = 0, nextBurst = .3, popped = 0, raf = 0, done = false;
     var COLORS = ['#ffd166', '#ff5a5f', '#ffffff', '#6be3c1', '#ff9f43', '#8fb8ff'];
 
     function size() {
       var d = Math.min(devicePixelRatio || 1, 2);
       W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    }
-    function bang(v) {
-      if (!audio || audio.state !== 'running') return;
-      var len = audio.sampleRate * .18 | 0, b = audio.createBuffer(1, len, audio.sampleRate), a = b.getChannelData(0);
-      for (var i = 0; i < len; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 5);
-      var s = audio.createBufferSource(), g = audio.createGain();
-      s.buffer = b; s.playbackRate.value = .5 + Math.random() * .7; g.gain.value = v;
-      s.connect(g); g.connect(audio.destination); s.start();
     }
     function burst(x, y, count, speed, color) {
       for (var i = 0; i < count; i++) {
@@ -148,13 +137,13 @@
       while (popped < cks.length && popped < due) {
         var c = cks[cks.length - 1 - popped++];
         c.style.display = 'none';
-        burst(left + c.dataset.x * k, top + c.dataset.y * k, 26, 190, '#ffd166'); bang(.5);
+        burst(left + c.dataset.x * k, top + c.dataset.y * k, 26, 190, '#ffd166');
       }
       if (t > nextBurst && !leaving) {
         nextBurst = t + (p < 1 ? .28 : .75) + Math.random() * .25;
         var above = Math.random() < .62;
         burst(W * (.06 + Math.random() * .88), above ? H * (.05 + Math.random() * .2) : H * (.68 + Math.random() * .12),
-          W < 600 ? 45 : 75, Math.min(W, 900) * .32, pick()); bang(.28);
+          W < 600 ? 45 : 75, Math.min(W, 900) * .32, pick());
       }
 
       ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineWidth = 2.4;
@@ -175,7 +164,6 @@
       if (done) return; done = true;
       cancelAnimationFrame(raf); removeEventListener('resize', size); document.removeEventListener('keydown', keys, true);
       wrap.classList.remove('on'); wrap.style.pointerEvents = 'none';
-      if (audio) audio.close();
       if (before && before.focus) before.focus({ preventScroll: true });
       setTimeout(function () { host.remove(); }, 500);
     }
@@ -188,17 +176,11 @@
     }
 
     $('.x').onclick = remove;
-    $('.snd').onclick = function () {
-      var on = this.getAttribute('aria-pressed') !== 'true';
-      if (on) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
-      else if (audio) audio.suspend();
-      this.setAttribute('aria-pressed', on); this.textContent = on ? 'Turn sound off' : 'Turn sound on';
-    };
     document.addEventListener('keydown', keys, true);
     addEventListener('resize', size); size();
     wrap.focus({ preventScroll: true });
     requestAnimationFrame(function () { wrap.classList.add('on'); });
-    if (still) { craft.style.transform = 'translate(-50%,-50%)'; $('.snd').style.display = 'none'; setTimeout(remove, (CONFIG.flySeconds + CONFIG.staySeconds) * 1000); }
+    if (still) { craft.style.transform = 'translate(-50%,-50%)'; setTimeout(remove, (CONFIG.flySeconds + CONFIG.staySeconds) * 1000); }
     else raf = requestAnimationFrame(frame);
   }
 
