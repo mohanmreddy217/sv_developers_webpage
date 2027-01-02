@@ -227,6 +227,7 @@
     if (document.getElementById('intro')) return false;
     var lb = document.getElementById('lb');
     if (lb && !lb.hidden) return false;
+    if (document.querySelector('.svbr[open]')) return false; // brochure language chooser
     var ae = document.activeElement;
     if (ae && ae.closest && ae.closest('form') && /INPUT|SELECT|TEXTAREA/.test(ae.tagName)) return false;
     return true;

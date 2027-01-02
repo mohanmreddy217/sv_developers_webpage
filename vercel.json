@@ -7,6 +7,26 @@
       "source": "/index-backup(.*)",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/assets/sri-vanam-brochure.pdf",
+      "destination": "/assets/brochures/sri-vanam-telugu.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/sv-apartment-brochure.pdf",
+      "destination": "/assets/brochures/sv-apartment-english.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/sri-city-brochure.pdf",
+      "destination": "/assets/brochures/sri-city-english.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/assets/Sri-Nivasam-Layout-SV-Developers.pdf",
+      "destination": "/assets/brochures/sri-nivasam-english.pdf",
+      "permanent": false
     }
   ],
   "rewrites": [
